@@ -1,0 +1,94 @@
+[{"stream_name":"stderr","time":7.797623243,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.7976861,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.797691075,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.797693645,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.379852559,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.379892019,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.379898284,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.37990322,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":24.698608076,"data":"Python 3.13.16 | PyTorch 2.11.0+cu130 | Device cuda:0 (Tesla T4)\n"}
+,{"stream_name":"stdout","time":27.480437878,"data":"CSV: /kaggle/input/datasets/chrisfilo/urbansound8k/UrbanSound8K.csv | AudioRoot: /kaggle/input/datasets/chrisfilo/urbansound8k | Clips: 8732 | Missing: 0\n"}
+,{"stream_name":"stdout","time":27.51796735,"data":"Loading 8732 WAVs with 4 threads...\n"}
+,{"stream_name":"stdout","time":699.406373858,"data":"Loaded 8732 WAVs in 671.9s\n"}
+,{"stream_name":"stdout","time":702.520136275,"data":"Reflect-pad Librosa vs GPU max err: 0.00026 dB | mel=(1, 3, 128, 173) | ac=(1, 100)\n"}
+,{"stream_name":"stdout","time":711.483982772,"data":"Precomputed MEL_3CH (8732, 3, 128, 173) (1.16 GB) + AC_FEATS (8732, 100) in 8.96s\n"}
+,{"stream_name":"stdout","time":711.683847814,"data":"Downloading: \"https://download.pytorch.org/models/resnet18-f37072fd.pth\" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth\n"}
+,{"stream_name":"stderr","time":711.811392314,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":711.912808987,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\r 38%|███▊      | 17.0M/44.7M [00:00\u003c00:00, 178MB/s]\n"}
+,{"stream_name":"stderr","time":712.012866277,"data":"\r 38%|███▊      | 17.0M/44.7M [00:00\u003c00:00, 178MB/s]\r 80%|███████▉  | 35.6M/44.7M [00:00\u003c00:00, 188MB/s]\n"}
+,{"stream_name":"stderr","time":712.061456352,"data":"\r 80%|███████▉  | 35.6M/44.7M [00:00\u003c00:00, 188MB/s]\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 188MB/s]\n"}
+,{"stream_name":"stderr","time":712.114509264,"data":"\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 188MB/s]\n"}
+,{"stream_name":"stderr","time":712.114538974,"data":"\n"}
+,{"stream_name":"stderr","time":712.114544516,"data":"\n"}
+,{"stream_name":"stdout","time":716.181761324,"data":"UrbanResNet18_V2     | params=11.65M | out=(2, 10)\n"}
+,{"stream_name":"stdout","time":716.344005821,"data":"Downloading: \"https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth\" to /root/.cache/torch/hub/checkpoints/efficientnet_b0_rwightman-7f5810bc.pth\n"}
+,{"stream_name":"stderr","time":716.344794524,"data":"\r  0%|          | 0.00/20.5M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":716.434740886,"data":"\r  0%|          | 0.00/20.5M [00:00\u003c?, ?B/s]\r100%|██████████| 20.5M/20.5M [00:00\u003c00:00, 240MB/s]\n"}
+,{"stream_name":"stderr","time":716.544936469,"data":"\r100%|██████████| 20.5M/20.5M [00:00\u003c00:00, 240MB/s]\n"}
+,{"stream_name":"stderr","time":716.545032824,"data":"\n"}
+,{"stream_name":"stderr","time":716.545061739,"data":"\n"}
+,{"stream_name":"stdout","time":716.754909548,"data":"UrbanEffNetB0_V2     | params= 4.97M | out=(2, 10)\n"}
+,{"stream_name":"stdout","time":717.056011931,"data":"Cached MEL_GPU (8732, 3, 128, 173) (1.16 GB VRAM)\n"}
+,{"stream_name":"stdout","time":717.056864059,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":717.057672418,"data":"URBANNOISE AI V2: 10-FOLD CV (9 TRAIN / 1 TEST, 3-CH MULTI-RES MEL + 100-DIM FUSION + EMA)\n"}
+,{"stream_name":"stdout","time":717.058795722,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":717.059824007,"data":"\n"}
+,{"stream_name":"stdout","time":717.059836653,"data":"\u003e\u003e\u003e Training UrbanResNet18_V2 (params=11.65M, lr=0.00045) \u003c\u003c\u003c\n"}
+,{"stream_name":"stdout","time":985.061703222,"data":"  [UrbanResNet18_V2] Fold 01/10 | EMA Acc=72.51% (raw=72.62%) | Macro-F1=74.09% | 268.0s\n"}
+,{"stream_name":"stdout","time":1253.379029426,"data":"  [UrbanResNet18_V2] Fold 02/10 | EMA Acc=79.84% (raw=80.18%) | Macro-F1=81.42% | 268.3s\n"}
+,{"stream_name":"stdout","time":1520.253448883,"data":"  [UrbanResNet18_V2] Fold 03/10 | EMA Acc=74.49% (raw=74.38%) | Macro-F1=76.01% | 266.9s\n"}
+,{"stream_name":"stdout","time":1784.732149584,"data":"  [UrbanResNet18_V2] Fold 04/10 | EMA Acc=84.04% (raw=83.33%) | Macro-F1=83.91% | 264.5s\n"}
+,{"stream_name":"stdout","time":2051.02465544,"data":"  [UrbanResNet18_V2] Fold 05/10 | EMA Acc=86.86% (raw=87.61%) | Macro-F1=87.41% | 266.3s\n"}
+,{"stream_name":"stdout","time":2321.452002624,"data":"  [UrbanResNet18_V2] Fold 06/10 | EMA Acc=77.52% (raw=77.04%) | Macro-F1=78.84% | 270.4s\n"}
+,{"stream_name":"stdout","time":2594.303399261,"data":"  [UrbanResNet18_V2] Fold 07/10 | EMA Acc=82.22% (raw=82.46%) | Macro-F1=81.67% | 272.8s\n"}
+,{"stream_name":"stdout","time":2864.860491863,"data":"  [UrbanResNet18_V2] Fold 08/10 | EMA Acc=76.67% (raw=77.17%) | Macro-F1=77.10% | 270.6s\n"}
+,{"stream_name":"stdout","time":3135.244879047,"data":"  [UrbanResNet18_V2] Fold 09/10 | EMA Acc=84.31% (raw=84.07%) | Macro-F1=85.36% | 270.4s\n"}
+,{"stream_name":"stdout","time":3404.964974429,"data":"  [UrbanResNet18_V2] Fold 10/10 | EMA Acc=83.99% (raw=83.75%) | Macro-F1=85.29% | 269.7s\n"}
+,{"stream_name":"stdout","time":3406.651066932,"data":"==\u003e UrbanResNet18_V2 10-Fold: MeanAcc=80.25%±4.54% | OOF Acc=80.30% | OOF F1=81.65% | CPU=18.6ms | 2689.6s\n"}
+,{"stream_name":"stdout","time":3406.651979382,"data":"\n"}
+,{"stream_name":"stdout","time":3406.652012072,"data":"\u003e\u003e\u003e Training UrbanEffNetB0_V2 (params=4.97M, lr=0.0006) \u003c\u003c\u003c\n"}
+,{"stream_name":"stdout","time":3931.094307244,"data":"  [UrbanEffNetB0_V2] Fold 01/10 | EMA Acc=78.69% (raw=78.35%) | Macro-F1=80.68% | 524.4s\n"}
+,{"stream_name":"stdout","time":4438.870213882,"data":"  [UrbanEffNetB0_V2] Fold 02/10 | EMA Acc=87.05% (raw=87.73%) | Macro-F1=88.57% | 507.8s\n"}
+,{"stream_name":"stdout","time":4943.256654892,"data":"  [UrbanEffNetB0_V2] Fold 03/10 | EMA Acc=75.14% (raw=75.24%) | Macro-F1=76.81% | 504.4s\n"}
+,{"stream_name":"stdout","time":5443.36613498,"data":"  [UrbanEffNetB0_V2] Fold 04/10 | EMA Acc=83.64% (raw=83.13%) | Macro-F1=83.16% | 500.1s\n"}
+,{"stream_name":"stdout","time":5948.009539784,"data":"  [UrbanEffNetB0_V2] Fold 05/10 | EMA Acc=90.60% (raw=90.92%) | Macro-F1=90.98% | 504.6s\n"}
+,{"stream_name":"stdout","time":6459.354093631,"data":"  [UrbanEffNetB0_V2] Fold 06/10 | EMA Acc=78.49% (raw=78.25%) | Macro-F1=79.81% | 511.3s\n"}
+,{"stream_name":"stdout","time":6970.78679541,"data":"  [UrbanEffNetB0_V2] Fold 07/10 | EMA Acc=83.65% (raw=83.77%) | Macro-F1=82.43% | 511.4s\n"}
+,{"stream_name":"stdout","time":7483.034007371,"data":"  [UrbanEffNetB0_V2] Fold 08/10 | EMA Acc=76.30% (raw=76.67%) | Macro-F1=77.67% | 512.2s\n"}
+,{"stream_name":"stdout","time":7995.241658023,"data":"  [UrbanEffNetB0_V2] Fold 09/10 | EMA Acc=83.46% (raw=83.70%) | Macro-F1=84.30% | 512.2s\n"}
+,{"stream_name":"stdout","time":8507.643008194,"data":"  [UrbanEffNetB0_V2] Fold 10/10 | EMA Acc=86.50% (raw=86.38%) | Macro-F1=87.60% | 512.4s\n"}
+,{"stream_name":"stdout","time":8509.226655221,"data":"==\u003e UrbanEffNetB0_V2 10-Fold: MeanAcc=82.35%±4.78% | OOF Acc=82.43% | OOF F1=83.77% | CPU=20.1ms | 5102.6s\n"}
+,{"stream_name":"stdout","time":8509.255922435,"data":"\n"}
+,{"stream_name":"stdout","time":8509.255947095,"data":"****************************************************************************************\n"}
+,{"stream_name":"stdout","time":8509.256956759,"data":"V1 BEST (ResNet18 1-ch Mel) : OOF Acc=79.28% | Macro-F1=80.69%\n"}
+,{"stream_name":"stdout","time":8509.258000625,"data":"V2 BEST SINGLE (UrbanEffNetB0_V2): OOF Acc=82.43% (+3.15%) | Macro-F1=83.77%\n"}
+,{"stream_name":"stdout","time":8509.258926741,"data":"V2 ENSEMBLE (ResNet18+EffB0): OOF Acc=82.95% (+3.67%) | Macro-F1=84.21%\n"}
+,{"stream_name":"stdout","time":8509.259894421,"data":"Total V2 runtime: 129.87 min\n"}
+,{"stream_name":"stdout","time":8509.261066481,"data":"****************************************************************************************\n"}
+,{"stream_name":"stdout","time":8510.649018496,"data":"ONNX exported: best_model_v2.onnx (18.95 MB)\n"}
+,{"stream_name":"stdout","time":8513.695942634,"data":"\n"}
+,{"stream_name":"stdout","time":8513.695991316,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":8513.696017802,"data":"FINAL V2 SUMMARY\n"}
+,{"stream_name":"stdout","time":8513.69602468,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":8513.709606033,"data":"           model  params_M  ckpt_MB  cv10_acc_mean  cv10_acc_std  cv10_f1_mean  cv10_f1_std  oof_acc  oof_prec  oof_rec  oof_f1  gain_vs_v1_acc  cpu_ms  train_s\n"}
+,{"stream_name":"stdout","time":8513.709628564,"data":"UrbanResNet18_V2     11.65    44.51          80.25          4.54         81.11         4.24    80.30     81.94    82.24   81.65            1.02   18.57   2689.6\n"}
+,{"stream_name":"stdout","time":8513.709635126,"data":"UrbanEffNetB0_V2      4.97    19.24          82.35          4.78         83.20         4.47    82.43     84.16    84.11   83.77            3.15   20.14   5102.6\n"}
+,{"stream_name":"stdout","time":8513.709640194,"data":"     Ensemble_V2     16.61    63.75          82.87          4.71         83.72         4.35    82.95     84.60    84.54   84.21            3.67   38.71   7792.2\n"}
+,{"stream_name":"stdout","time":8513.710805956,"data":"\n"}
+,{"stream_name":"stdout","time":8513.710823787,"data":"TOP 5 CONFUSED PAIRS (V2 Ensemble):\n"}
+,{"stream_name":"stdout","time":8513.711772405,"data":"  jackhammer         -\u003e drilling          : 106 (10.6%)\n"}
+,{"stream_name":"stdout","time":8513.71271764,"data":"  air_conditioner    -\u003e engine_idling     : 105 (10.5%)\n"}
+,{"stream_name":"stdout","time":8513.713720917,"data":"  air_conditioner    -\u003e dog_bark          : 104 (10.4%)\n"}
+,{"stream_name":"stdout","time":8513.714641822,"data":"  air_conditioner    -\u003e street_music      :  98 (9.8%)\n"}
+,{"stream_name":"stdout","time":8513.715708496,"data":"  air_conditioner    -\u003e drilling          :  83 (8.3%)\n"}
+,{"stream_name":"stdout","time":8513.716619247,"data":"\n"}
+,{"stream_name":"stdout","time":8513.716648716,"data":"ALL DONE!\n"}
+,{"stream_name":"stderr","time":8519.330303366,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8519.33033279,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8519.500667986,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8519.500692732,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8520.332918045,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8520.420455671,"data":"[NbConvertApp] Writing 58711 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":8522.985707505,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8523.705864163,"data":"[NbConvertApp] Writing 527516 bytes to __results__.html\n"}
+]

@@ -1,0 +1,36 @@
+{
+  "project": "UrbanNoise AI",
+  "best_model_name": "UrbanResNet18",
+  "class_names": [
+    "air_conditioner",
+    "car_horn",
+    "children_playing",
+    "dog_bark",
+    "drilling",
+    "engine_idling",
+    "gun_shot",
+    "jackhammer",
+    "siren",
+    "street_music"
+  ],
+  "preprocess_config": {
+    "sample_rate": 22050,
+    "channels": 1,
+    "duration": 4.0,
+    "n_samples": 88200,
+    "n_fft": 2048,
+    "hop_length": 512,
+    "n_mels": 128,
+    "fmin": 0.0,
+    "fmax": 11025.0,
+    "top_db": 80.0
+  },
+  "norm_mean": -42.080787658691406,
+  "norm_std": 20.447417305541993,
+  "recommended_unknown_threshold": 0.55,
+  "onnx_export": {
+    "exported": true,
+    "path": "best_model.onnx",
+    "size_mb": 43.62
+  }
+}

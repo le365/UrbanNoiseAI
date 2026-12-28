@@ -1,0 +1,51 @@
+{
+  "project": "UrbanNoise AI V2",
+  "best_single_model": "UrbanEffNetB0_V2",
+  "class_names": [
+    "air_conditioner",
+    "car_horn",
+    "children_playing",
+    "dog_bark",
+    "drilling",
+    "engine_idling",
+    "gun_shot",
+    "jackhammer",
+    "siren",
+    "street_music"
+  ],
+  "preprocess_config": {
+    "sample_rate": 22050,
+    "channels": 1,
+    "duration": 4.0,
+    "n_samples": 88200,
+    "n_ffts": [
+      512,
+      1024,
+      2048
+    ],
+    "hop_length": 512,
+    "n_mels": 128,
+    "n_mfcc": 40,
+    "fmin": 0.0,
+    "fmax": 11025.0,
+    "top_db": 80.0,
+    "pad_mode": "reflect",
+    "acoustic_dim": 100
+  },
+  "mel_mean": [
+    -43.8045654296875,
+    -43.00152587890625,
+    -42.23996353149414
+  ],
+  "mel_std": [
+    20.362430572509766,
+    20.571781158447266,
+    20.69099998474121
+  ],
+  "recommended_unknown_threshold": 0.59,
+  "onnx_export": {
+    "exported": true,
+    "path": "best_model_v2.onnx",
+    "size_mb": 18.95
+  }
+}

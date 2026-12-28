@@ -1,0 +1,17 @@
+{
+  "id": "dongdaianh/urbannoise-ai-v2-multires-fusion",
+  "title": "UrbanNoise AI V2 Multi-Res Acoustic Fusion",
+  "code_file": "04_UrbanNoiseAI_V2_Kaggle_Training.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "chrisfilo/urbansound8k"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

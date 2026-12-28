@@ -1,0 +1,9 @@
+dir,exp,acc,f1
+A_Aug,A0_NoAug,81.63,83.02
+A_Aug,A1_SpecAugOnly,82.86,83.93
+A_Aug,A2_WaveNoiseShiftOnly,81.3,82.74
+A_Aug,A3_FullAug_WaveSpecMixup,81.3,82.67
+B_Fusion,B0_MelOnly,81.3,82.67
+B_Fusion,B1_Mel_Plus_MFCC,80.61,81.94
+B_Fusion,B2_Mel_Plus_SpectralRMS,83.42,83.79
+B_Fusion,B3_Mel_FullAcousticFusion,85.94,86.73

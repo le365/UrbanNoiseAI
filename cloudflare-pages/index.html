@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UrbanNoiseAI — Dashboard</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="UrbanNoiseAI">
+        <span class="brand-icon">UN</span>
+        <span class="brand-name">Urban<span>Noise</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a class="nav-link" href="#classify"><span class="nav-icon">↥</span>Phân loại file</a>
+        <a class="nav-link" href="#classes"><span class="nav-icon">▦</span>10 lớp ồn</a>
+        <a class="nav-link" href="#history"><span class="nav-icon">◷</span>Lịch sử</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-status"><i></i><div><b>ONNX Runtime</b><small>CPU · Ready</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="topbar">
+        <div class="header-copy">
+          <p class="eyebrow">UrbanNoiseAI / V2</p>
+          <h1>Dashboard</h1>
+          <p class="project-title">Ứng dụng học sâu trong nhận diện và phân loại tiếng ồn đô thị phục vụ giám sát môi trường.</p>
+        </div>
+        <div class="top-actions">
+          <span class="environment">Static preview</span>
+          <div class="avatar">UN</div>
+        </div>
+      </header>
+      <div style="margin: 0 0 18px; padding: 12px 16px; border: 1px solid #f59e0b; border-radius: 10px; background: #2d2107; color: #fde68a;">
+        Bản demo trên Cloudflare Pages: giao diện công khai có thể hoạt động, nhưng kết quả phân loại là dữ liệu mô phỏng vì Pages không chạy Flask/ONNX.
+      </div>
+
+      <section class="kpi-grid" aria-label="Chỉ số phân tích">
+        <article class="card kpi-card">
+          <div class="kpi-head"><span>Mức độ dự đoán</span><b class="live-dot">Live</b></div>
+          <strong id="kpi-level" class="kpi-value">—</strong>
+          <small id="kpi-level-detail">Chưa có dữ liệu</small>
+        </article>
+        <article class="card kpi-card">
+          <div class="kpi-head"><span>Độ tin cậy</span><span class="trend">Confidence</span></div>
+          <strong id="kpi-confidence" class="kpi-value">—</strong>
+          <div class="mini-track"><i id="confidence-track"></i></div>
+        </article>
+        <article class="card kpi-card">
+          <div class="kpi-head"><span>Độ trễ xử lý</span><span class="trend">Latency</span></div>
+          <strong id="kpi-latency" class="kpi-value">—</strong>
+          <small>Thời gian từ request đến kết quả</small>
+        </article>
+        <article class="card kpi-card onnx-card">
+          <div class="kpi-head"><span>Trạng thái ONNX</span><i class="status-led"></i></div>
+          <strong class="onnx-state">Demo</strong>
+          <small>Không có backend ONNX</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="card classify-card" id="classify">
+          <div class="card-header">
+            <div><p>Input</p><h2>Phân loại file audio</h2></div>
+            <span class="file-types">WAV / MP3 / FLAC</span>
+          </div>
+          <form id="upload-form">
+            <label id="dropzone" class="dropzone" for="file-input">
+              <input id="file-input" name="file" type="file" accept="audio/*">
+              <span class="upload-mark">↑</span>
+              <strong>Kéo thả file audio vào đây</strong>
+              <small>hoặc nhấn để chọn file trên máy</small>
+            </label>
+            <div id="file-meta" class="file-meta hidden"></div>
+            <audio id="audio-player" controls class="hidden"></audio>
+            <button id="submit-btn" type="submit" disabled>Chạy phân loại</button>
+          </form>
+          <div id="error" class="error hidden"></div>
+        </article>
+
+        <article class="card result-card">
+          <div class="card-header">
+            <div><p>Prediction</p><h2>Kết quả gần nhất</h2></div>
+            <span id="result-badge" class="result-badge neutral">Chờ dữ liệu</span>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <div class="radar"><i></i><i></i><i></i></div>
+            <b>Chưa có kết quả</b>
+            <small>Tải một file để bắt đầu phân tích.</small>
+          </div>
+          <div id="result" class="hidden">
+            <div class="result-hero">
+              <div><small>Kết quả hàng đầu</small><strong id="top-label">—</strong></div>
+              <div class="result-score"><small>Xác suất</small><b id="top-confidence">—</b></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card classes-card" id="classes">
+        <div class="card-header">
+          <div><p>Distribution</p><h2>10 lớp ồn</h2></div>
+          <span id="chart-caption" class="file-types">Chưa có dữ liệu</span>
+        </div>
+        <div class="chart-layout">
+          <div id="probability-chart" class="probability-chart">
+            <div class="chart-placeholder">Biểu đồ xác suất sẽ xuất hiện sau khi phân loại.</div>
+          </div>
+          <aside class="chart-summary">
+            <p>Top prediction</p>
+            <strong id="summary-label">—</strong>
+            <span id="summary-confidence">—</span>
+            <div class="summary-divider"></div>
+            <small>Model</small>
+            <b>UrbanEffNetB0 V2</b>
+          </aside>
+        </div>
+      </section>
+
+      <section class="card history-card" id="history">
+        <div class="card-header">
+          <div><p>Recent runs</p><h2>Lịch sử</h2></div>
+          <button id="clear-history" type="button" class="clear-button">Xóa lịch sử</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Thời gian</th><th>Tệp</th><th>Kết quả</th><th>Độ tin cậy</th><th>Độ trễ</th></tr></thead>
+            <tbody id="history-body"><tr class="empty-row"><td colspan="5">Chưa có lần phân loại nào.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById('upload-form');
+    const input = document.getElementById('file-input');
+    const dropzone = document.getElementById('dropzone');
+    const submitBtn = document.getElementById('submit-btn');
+    const player = document.getElementById('audio-player');
+    const fileMeta = document.getElementById('file-meta');
+    const HISTORY_KEY = 'urban_noise_history_v2';
+
+    function selectFile(file) {
+      if (!file) return;
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+      fileMeta.textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+      fileMeta.classList.remove('hidden');
+      player.src = URL.createObjectURL(file);
+      player.classList.remove('hidden');
+      submitBtn.disabled = false;
+    }
+
+    input.addEventListener('change', () => selectFile(input.files[0]));
+    ['dragenter', 'dragover'].forEach(type => dropzone.addEventListener(type, event => {
+      event.preventDefault();
+      dropzone.classList.add('dragover');
+    }));
+    ['dragleave', 'drop'].forEach(type => dropzone.addEventListener(type, event => {
+      event.preventDefault();
+      dropzone.classList.remove('dragover');
+    }));
+    dropzone.addEventListener('drop', event => selectFile(event.dataTransfer.files[0]));
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function noiseLevel(confidence) {
+      if (confidence >= 0.70) return { text: 'Cao', detail: 'Xác suất cao', badge: 'high' };
+      if (confidence >= 0.40) return { text: 'Trung bình', detail: 'Xác suất vừa', badge: 'medium' };
+      return { text: 'Thấp', detail: 'Xác suất thấp', badge: 'low' };
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; }
+      catch (_) { return []; }
+    }
+
+    function renderHistory() {
+      const history = getHistory();
+      const body = document.getElementById('history-body');
+      if (!history.length) {
+        body.innerHTML = '<tr class="empty-row"><td colspan="5">Chưa có lần phân loại nào.</td></tr>';
+        return;
+      }
+      body.innerHTML = history.map(item => `
+        <tr>
+          <td>${escapeHtml(item.time)}</td>
+          <td title="${escapeHtml(item.file)}">${escapeHtml(item.file)}</td>
+          <td><strong>${escapeHtml(item.label)}</strong></td>
+          <td>${(item.confidence * 100).toFixed(1)}%</td>
+          <td>${item.latency.toFixed(0)} ms</td>
+        </tr>`).join('');
+    }
+
+    function saveHistory(payload, fileName) {
+      const history = getHistory();
+      history.unshift({
+        time: new Date().toLocaleString('vi-VN', { hour12: false }),
+        file: fileName,
+        label: payload.label_vi,
+        confidence: payload.confidence,
+        latency: payload.latency_ms
+      });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 5)));
+      renderHistory();
+    }
+
+    document.getElementById('clear-history').addEventListener('click', () => {
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!input.files[0]) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang xử lý…';
+      document.getElementById('error').classList.add('hidden');
+
+      const data = new FormData();
+      data.append('file', input.files[0]);
+      try {
+        await new Promise(resolve => setTimeout(resolve, 500));
+        const payload = {
+          label: 'demo',
+          label_vi: 'Bản demo tĩnh',
+          confidence: 0.92,
+          latency_ms: 120,
+          probabilities: [
+            {label_vi: 'Bản demo tĩnh', probability: 0.92},
+            {label_vi: 'Chưa có backend', probability: 0.08}
+          ]
+        };
+
+        const level = noiseLevel(payload.confidence);
+        document.getElementById('kpi-level').textContent = level.text;
+        document.getElementById('kpi-level-detail').textContent = level.detail;
+        document.getElementById('kpi-confidence').textContent =
+          `${(payload.confidence * 100).toFixed(1)}%`;
+        document.getElementById('confidence-track').style.width =
+          `${payload.confidence * 100}%`;
+        document.getElementById('kpi-latency').textContent =
+          `${payload.latency_ms.toFixed(0)} ms`;
+
+        document.getElementById('top-label').textContent = payload.label_vi;
+        document.getElementById('top-confidence').textContent =
+          `${(payload.confidence * 100).toFixed(1)}%`;
+        const resultBadge = document.getElementById('result-badge');
+        resultBadge.textContent = level.text;
+        resultBadge.className = `result-badge ${level.badge}`;
+
+        document.getElementById('empty-state').classList.add('hidden');
+        document.getElementById('result').classList.remove('hidden');
+        document.getElementById('summary-label').textContent = payload.label_vi;
+        document.getElementById('summary-confidence').textContent =
+          `${(payload.confidence * 100).toFixed(1)}%`;
+        document.getElementById('chart-caption').textContent =
+          `${payload.probabilities.length} lớp · đã cập nhật`;
+
+        document.getElementById('probability-chart').innerHTML =
+          payload.probabilities.map(item => `
+            <div class="probability-row">
+              <div class="probability-meta"><span>${escapeHtml(item.label_vi)}</span><b>${(item.probability * 100).toFixed(1)}%</b></div>
+              <div class="bar-track"><i style="width:${item.probability * 100}%"></i></div>
+            </div>`).join('');
+
+        saveHistory(payload, input.files[0].name);
+      } catch (error) {
+        const box = document.getElementById('error');
+        box.textContent = error.message;
+        box.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Chạy phân loại';
+      }
+    });
+
+    renderHistory();
+  </script>
+</body>
+</html>
